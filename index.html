@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إتقان الضغط والنوم والماء</title>
+<meta name="claude:search" content="تطبيق صحي عربي لمتابعة ضغط الدم مع ملفات شخصية وتقييم أسبوعي وتصدير صورة وتقرير، مع حاسبة النوم بدورات 90 دقيقة، وحاسبة الماء حسب العمر والوزن، ودليل الرياضة، ومساعد أسئلة طبية مدمج.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F9FC;--ink:#0f172a;--mut:#475569;--glass:rgba(255,255,255,.82);--line:rgba(15,23,42,.08);--teal:#0F766E;--mint:#CCFBF1;--amber:#D97706;--crim:#E11D48;--em:#059669;--lime:#65A30D;--ind:#312E81;--vio:#7C3AED;--moon:#1E1B4B;--cy:#0284C7;--aqua:#E0F2FE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--ink:#e8eef7;--mut:#a3b1c6;--glass:rgba(20,30,50,.82);--line:rgba(255,255,255,.1);--mint:#0b3b37;--aqua:#0b2a40}}
+:root[data-theme="dark"]{--bg:#0b1220;--ink:#e8eef7;--mut:#a3b1c6;--glass:rgba(20,30,50,.82);--line:rgba(255,255,255,.1);--mint:#0b3b37;--aqua:#0b2a40}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic','Cairo',Tahoma,sans-serif;line-height:1.9;font-variant-numeric:tabular-nums;overflow-x:hidden;
+background-image:radial-gradient(600px 400px at 90% 5%,rgba(15,118,110,.16),transparent),radial-gradient(500px 400px at 5% 40%,rgba(124,58,237,.12),transparent),radial-gradient(500px 400px at 80% 85%,rgba(2,132,199,.14),transparent);background-attachment:fixed}
+h1,h2,h3{font-family:'Cairo',sans-serif;margin:.2em 0;line-height:1.4}h2{font-size:1.7rem;font-weight:900}h3{font-size:1.1rem;font-weight:800}
+.num{font-family:'Cairo',sans-serif;font-variant-numeric:tabular-nums}
+header.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.burger{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;display:grid;place-content:center;gap:5px;cursor:pointer}
+.burger i{display:block;width:22px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){opacity:0}.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.brand{font:900 1.15rem 'Cairo';flex:1}.brand b{color:var(--teal)}
+select,input,textarea,button{font:inherit;color:inherit}
+.pf{border:1px solid var(--line);background:var(--glass);border-radius:10px;padding:6px 10px;max-width:42vw}
+#scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(330px,88vw);z-index:50;background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 24px;overflow:auto}
+#drawer.on{transform:translateX(0)}
+.badge{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(135deg,var(--teal),var(--ind));color:#fff;margin-bottom:14px}
+.badge .av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-content:center;font:900 1.3rem Cairo}
+#drawer a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;border-right:4px solid transparent}
+#drawer a.act{background:var(--mint);border-right-color:var(--teal);color:var(--teal)}
+main{max-width:1060px;margin:0 auto;padding:84px 16px 60px}
+section{margin:44px 0}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.hero{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;margin:0}.hero h1 span{color:var(--teal)}
+#hc{width:100%;height:240px;border-radius:24px;background:var(--moon);display:block;cursor:pointer;touch-action:manipulation}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.in{opacity:1;transform:none}
+label{display:block;font-weight:600;font-size:.92rem;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.6)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:rgba(255,255,255,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) textarea{background:rgba(255,255,255,.06)}}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;transition:transform .15s}.btn:active{transform:scale(.97)}
+.btn.s{background:var(--ind)}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.w{background:var(--cy)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-weight:800}
+.note{font-size:.88rem;color:var(--mut)}
+.tblw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--glass)}summary{cursor:pointer;font-weight:800;font-family:Cairo}
+.stats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));margin:10px 0}.stats div{text-align:center;padding:8px;border-radius:14px;background:var(--mint)}.stats b{display:block;font:900 1.5rem Cairo}
+.zone-sl{background:linear-gradient(160deg,var(--moon),var(--ind));color:#e0e7ff}.zone-sl .note{color:#c7d2fe}.zone-sl input,.zone-sl select{color:#0f172a;background:#fff}
+.chip{display:inline-block;padding:6px 12px;margin:3px;border-radius:12px;background:#ede9fe;color:var(--ind);font:800 1.05rem Cairo}
+.chip.g{background:#4c1d95;color:#fff}
+.ans{padding:12px;border-radius:14px;background:var(--mint);margin:8px 0}
+.warn{border-right:5px solid var(--crim);padding:8px 12px;background:rgba(225,29,72,.08);border-radius:10px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+section.vw{display:none;margin:24px 0}section.vw.active{display:block}
+.vw.active .rv{animation:cardReveal .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes cardReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rv{opacity:1;transform:none;transition:none}
+.card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 20px 40px -18px rgba(15,23,42,.12)}.card:hover{transform:translateY(-4px)}
+#amb{position:fixed;inset:0;z-index:-1;overflow:hidden;transition:background 1.2s;background:#F6F9FC}
+#amb i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:.5;transition:background 1.2s,transform 20s ease-in-out;animation:drift 22s ease-in-out infinite alternate}
+#amb i:nth-child(1){top:-15%;right:-10%}#amb i:nth-child(2){bottom:-20%;left:-10%;animation-duration:28s}#amb i:nth-child(3){top:30%;left:30%;width:30vmax;height:30vmax;animation-duration:34s}
+@keyframes drift{to{transform:translate(6vw,5vh) scale(1.15)}}
+body{background-image:none!important;background:transparent}
+body[data-v=bp-tracker],body[data-v=bp-protocols]{--a:#0F766E;--b:#FB7185;--bgc:#F8FAFC}
+body[data-v=sports]{--a:#059669;--b:#84CC16;--bgc:#F0FDF4}
+body[data-v=hydration]{--a:#0284C7;--b:#22D3EE;--bgc:#E0F2FE}
+body[data-v=records-export],body[data-v=bp-types-tests],body[data-v=smart-qa]{--a:#334155;--b:#0F766E;--bgc:#F1F5F9}
+body[data-v=sleep]{--a:#312E81;--b:#7C3AED;--bgc:#0B0F19;--ink:#e0e7ff;--mut:#c7d2fe;--glass:rgba(30,27,75,.62);--line:rgba(199,210,254,.18);--bg:#0B0F19;--mint:#1E1B4B}
+body{color:var(--ink)}
+#stars{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s;pointer-events:none}body[data-v=sleep] #stars{opacity:1}
+#stars b{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.moon{width:90px;height:90px;border-radius:50%;box-shadow:inset -22px 0 0 0 #fde68a,0 0 40px 8px rgba(253,230,138,.35);animation:glow 4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:inset -22px 0 0 0 #fde68a,0 0 60px 16px rgba(253,230,138,.5)}}
+.steps{padding-inline-start:22px}.steps li{margin:6px 0}.c-hi{border-top:4px solid var(--crim)}.c-lo{border-top:4px solid var(--cy)}.c-ok{border-top:4px solid var(--teal)}
+#heart{display:inline-block;font-size:2.4rem;animation:lub var(--bt,1s) infinite}@keyframes lub{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1.04)}45%{transform:scale(1.12)}60%{transform:scale(1)}}
+.btn{position:relative;overflow:hidden}.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}
+.zone-sl{background:linear-gradient(160deg,#1E1B4B,#312E81)}
+.tg{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);cursor:pointer;overflow:hidden;font-size:1.3rem;padding:0}
+.tg span{position:absolute;inset:0;display:grid;place-content:center;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s}
+.tg .mn{transform:translateY(120%) rotate(90deg);opacity:0}:root[data-theme="dark"] .tg .sun{transform:translateY(-120%) rotate(-90deg);opacity:0}:root[data-theme="dark"] .tg .mn{transform:none;opacity:1}
+body,.card,header.top,#drawer,details,input,select{transition:background-color .6s,color .6s,border-color .6s}
+:root[data-theme="dark"] body{--bg:#05080f;--ink:#f1f5f9;--mut:#b6c3d6;--glass:rgba(15,23,42,.72);--line:rgba(148,163,184,.22);--mint:#0d3b3a;--aqua:#0c2f47}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] details{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(45,212,191,.08),0 24px 50px -20px rgba(0,0,0,.9)}
+:root[data-theme="dark"] .card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 28px -4px rgba(45,212,191,.35),0 24px 50px -20px rgba(0,0,0,.9)}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2{text-shadow:0 0 24px rgba(45,212,191,.35)}
+:root[data-theme="dark"] .hero h1 span,:root[data-theme="dark"] .brand b{color:#2dd4bf}
+:root[data-theme="dark"] #amb i{opacity:.32}
+:root[data-theme="dark"] .btn.o{color:#f1f5f9}
+:root[data-theme="dark"] #drawer a.act{color:#5eead4}
+:root[data-theme="dark"] .warn{background:rgba(251,113,133,.14)}
+:root[data-theme="dark"] #stars{opacity:.55}:root[data-theme="dark"] body[data-v=sleep] #stars{opacity:1}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,30px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:.35s;z-index:90;pointer-events:none;font-weight:700;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+.del{border:0;background:transparent;color:var(--crim);cursor:pointer;font-weight:900;font-size:1.1rem;padding:2px 8px}
+</style>
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="amb"><i></i><i></i><i></i></div><div id="stars"></div>
+<header class="top">
+<button class="burger" id="bg" aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+<div class="brand">إتقان <b>الصحة</b></div>
+<button class="tg" id="thm" aria-label="تبديل الوضع: نهاري / ليلي" title="نهاري / ليلي"><span class="sun">☀️</span><span class="mn">🌙</span></button>
+<select class="pf" id="pfSel" aria-label="الملف الشخصي"></select>
+</header>
+<div id="scrim"></div>
+<nav id="drawer" aria-label="التنقل" aria-hidden="true">
+<div class="badge"><div class="av" id="av">؟</div><div><div class="note" style="color:#cffafe">الملف الحالي</div><b id="dn">—</b></div></div>
+<a href="#bp-tracker" data-s="bp-tracker">🩺 قياس الضغط والتعليمات</a><a href="#bp-protocols" data-s="bp-protocols">🧭 إرشادات الارتفاع والهبوط والثبات</a><a href="#bp-types-tests" data-s="bp-types-tests">📚 أنواع الضغط والفحوصات</a><a href="#records-export" data-s="records-export">📊 السجل الأسبوعي والتصدير</a><a href="#sports" data-s="sports">🏃 الرياضة والوقاية</a><a href="#sleep" data-s="sleep">🌙 حاسبة النوم</a><a href="#hydration" data-s="hydration">💧 حاسبة الماء</a><a href="#smart-qa" data-s="smart-qa">💬 المساعد المعرفي</a>
+<p style="margin-top:14px"><b>تصدير سريع</b></p><p><button class="btn s" data-ex="png:all">🖼️ PNG</button> <button class="btn o" data-ex="txt:all">📄 TXT</button> <button class="btn o" data-ex="csv:all">📊 CSV</button></p>
+<p class="note" style="margin-top:14px">المحتوى تثقيفي ولا يغني عن استشارة الطبيب.</p>
+</nav>
+<main id="top">
+<section data-view="bp-tracker" class="vw">
+<div class="hero rv"><div><h1>اضبط <span>ضغطك</span>،<br>ونمك، وماءك.</h1>
+<p>سجّل قراءاتك، واعرف تصنيفها فوراً، واحصل على تقييم أسبوعي وتقرير قابل للتنزيل. اضغط على الشاشة المجاورة لتغيّر إيقاع النبض.</p>
+<button class="btn" onclick="go('bp')">ابدأ القياس</button> <button class="btn o" onclick="go('qa')">اسأل سؤالاً</button></div>
+<div style="text-align:center"><span id="heart" aria-hidden="true">❤️</span></div><canvas id="hc" width="640" height="240" aria-label="رسم متحرك لنبض القلب"></canvas></div>
+
+<div id="bp" class="rv"><h2>🩺 سجّل قراءة ضغط</h2>
+<div class="grid"><div class="card">
+<div class="row"><div><label for="sy">الانقباضي</label><input id="sy" type="number" inputmode="numeric" min="50" max="260" placeholder="120"></div>
+<div><label for="di">الانبساطي</label><input id="di" type="number" inputmode="numeric" min="30" max="160" placeholder="80"></div>
+<div><label for="pu">النبض</label><input id="pu" type="number" inputmode="numeric" min="30" max="220" placeholder="72"></div></div>
+<label for="cond">الحالة</label><select id="cond"><option>راحة</option><option>بعد رياضة</option><option>صباح</option><option>مساء</option><option>توتر</option></select>
+<label for="nt">ملاحظات</label><input id="nt" maxlength="120" placeholder="اختياري">
+<p><button class="btn" id="addBp">حفظ القراءة</button></p><div id="bpMsg" class="note" role="status"></div></div>
+<div class="card" style="text-align:center"><svg viewBox="0 0 240 150" width="100%" style="max-width:300px" role="img" aria-label="مقياس الضغط">
+<path id="gA" d="M20 130A100 100 0 0 1 220 130" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round"/>
+<path d="M20 130A100 100 0 0 1 50 59" fill="none" stroke="#0284C7" stroke-width="16" stroke-linecap="round"/><path d="M52 57A100 100 0 0 1 95 33" fill="none" stroke="#0F766E" stroke-width="16"/><path d="M98 32A100 100 0 0 1 150 33" fill="none" stroke="#65A30D" stroke-width="16"/><path d="M153 34A100 100 0 0 1 190 59" fill="none" stroke="#D97706" stroke-width="16"/><path d="M192 61A100 100 0 0 1 220 130" fill="none" stroke="#E11D48" stroke-width="16" stroke-linecap="round"/>
+<g id="needle" style="transform-origin:120px 130px;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.3,1.4,.5,1)"><path d="M120 130L120 48" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></g><circle cx="120" cy="130" r="9" fill="#0f172a"/></svg>
+<div id="verdict" style="min-height:140px"><p class="note">أدخل قراءة لترى التصنيف والتوجيه.</p></div></div></div><div class="card" style="margin-top:16px"><h3>تصدير سريع</h3><p><button class="btn " data-ex="png:bp">🖼️ صورة PNG</button> <button class="btn s" data-ex="txt:bp">📄 تقرير TXT</button> <button class="btn o" data-ex="csv:bp">📊 CSV</button></p><p class="note">القراءات تُحفظ تلقائياً في المتصفح تحت اسم الملف الحالي.</p></div></div></section>
+<section data-view="bp-protocols" class="vw"><h2>🧭 إرشادات الارتفاع والهبوط والثبات</h2>
+<div class="grid">
+<div class="card c-hi"><h3>أ) خفض الضغط المرتفع بأمان</h3><ol class="steps"><li>اجلس بظهر مسنود وقدمين على الأرض وتنفّس ببطء (شهيق 4 ثوانٍ، زفير 6) خمس دقائق.</li><li>ارتح 15 دقيقة ثم أعد القياس على الذراع نفسها.</li><li>قلّل الصوديوم نحو أقل من 1,500 ملغ/يوم (والحد العام أقل من 2,300 ملغ).</li><li>اعتمد نمط DASH الغني بالخضار والفواكه والبقوليات، والبوتاسيوم إن سمح طبيبك (خاصة مع أمراض الكلى).</li><li>تجنب الكافيين والتدخين والمنبهات، وتحرك 150 دقيقة أسبوعياً.</li></ol></div>
+<div class="card c-lo"><h3>ب) رفع الضغط المنخفض بأمان</h3><ol class="steps"><li>اجلس أو استلقِ فوراً وارفع ساقيك قليلاً.</li><li>اشرب ماءً (كوبان تقريباً) وتناول وجبة خفيفة متوازنة.</li><li>انهض ببطء: اجلس دقيقة قبل الوقوف.</li><li>أوصِ بملح إضافي فقط إن طلب طبيبك ذلك.</li><li>راجع الطبيب عند تكرار الدوخة أو الإغماء.</li></ol></div>
+<div class="card c-ok"><h3>ج) المحافظة على ضغط مستقر</h3><ol class="steps"><li>قِس مرتين يومياً صباحاً ومساءً لأسبوع بجهاز منزلي معتمد.</li><li>نوم 7–9 ساعات منتظمة، ووزن صحي، وإدارة التوتر.</li><li>DASH وقلة الصوديوم وكميات كافية من الماء.</li><li>المستهدف العام لمعظم البالغين أقل من 130/80، ونحو 120–129 انقباضي إن كان محتملاً.</li></ol></div>
+</div>
+<div class="warn"><b>علامات إسعافية:</b> ألم الصدر، ضيق النفس، صداع شديد مفاجئ، تغيّر الرؤية، ضعف أو خدر في الوجه أو طرف، صعوبة الكلام. مع قراءة أكثر من 180 و/أو أكثر من 120 <b>مع أي عرض</b> اتصل بالإسعاف فوراً (طارئة)، وبدون أعراض أعد القياس بعد دقائق وراجع الطبيب سريعاً (عاجلة).</div>
+<div class="card" style="margin-top:14px"><h3>جدول التصنيف المعتمد</h3><div class="tblw"><table><tr><th>الفئة</th><th>الانقباضي</th><th></th><th>الانبساطي</th></tr>
+<tr><td>هبوط الضغط</td><td>أقل من 90</td><td>أو</td><td>أقل من 60</td></tr>
+<tr><td><b>طبيعي (أقل من 120/80)</b></td><td>أقل من 120</td><td>و</td><td>أقل من 80</td></tr>
+<tr><td>مرتفع / حدّي</td><td>120–129</td><td>و</td><td>أقل من 80</td></tr>
+<tr><td>مرحلة أولى</td><td>130–139</td><td>أو</td><td>80–89</td></tr>
+<tr><td>مرحلة ثانية</td><td>140 فأكثر</td><td>أو</td><td>90 فأكثر</td></tr>
+<tr><td>أزمة ارتفاع ضغط</td><td>أكثر من 180</td><td>و/أو</td><td>أكثر من 120</td></tr></table></div>
+<p class="note"><b>تنبيه:</b> القراءة 120–129 ليست طبيعية؛ الطبيعي أقل من 120/80 حصراً، وليس «120 على 80». إرشادات 2025/2026: الهدف العلاجي أقل من 130/80 لمعظم البالغين، وتقدير خطر PREVENT (حد 7.5%)، وتجربة نمط حياة 3–6 أشهر للمرحلة الأولى منخفضة الخطر، وتأكيد التشخيص بالقياس المنزلي أو ABPM 24 ساعة، وفحص UACR للكلى.</p></div>
+</section>
+
+<section data-view="records-export" class="vw"><div id="weekly" class="rv"><h2>📊 التقييم الأسبوعي الذكي</h2><div class="card">
+<div id="wk"></div><canvas id="wc" width="700" height="200" style="width:100%;height:auto;max-height:200px"></canvas>
+<p><button class="btn " data-ex="png:all">🖼️ PNG ملخص أسبوعي</button> <button class="btn s" data-ex="png:bp">🖼️ PNG الضغط</button> <button class="btn w" data-ex="png:water">🖼️ PNG الماء</button> <button class="btn s" data-ex="txt:all">📄 تقرير TXT شامل</button> <button class="btn o" data-ex="csv:all">📊 CSV شامل</button> <button class="btn o" data-ex="csv:bp">CSV الضغط</button> <button class="btn o" data-ex="csv:water">CSV الماء</button> <button class="btn o" id="clr">مسح قراءات هذا الملف</button></p>
+<label for="bpf">تصفية السجل</label><select id="bpf"><option value="all">كل القراءات</option><option value="week">آخر 7 أيام</option><option value="high">مرتفعة</option><option value="low">منخفضة</option><option value="ok">طبيعية / حدّية</option></select>
+<div class="tblw"><table><thead><tr><th>التاريخ</th><th>انقباضي</th><th>انبساطي</th><th>نبض</th><th>الحالة</th><th>التصنيف</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></div></section>
+
+<section data-view="bp-types-tests" class="vw"><div id="types" class="rv"><h2>📚 أنواع الضغط والفحوصات</h2>
+<details open><summary>الضغط الأولي (الأساسي)</summary><p>يتطور تدريجياً عبر سنوات من تفاعل الوراثة وتصلّب الأوعية وحساسية الملح ونمط الحياة. يجهد القلب ويضر الشرايين والكلى والدماغ بصمت.</p></details>
+<details><summary>الضغط الثانوي</summary><p>ينتج عن سبب كامن: أمراض الكلى، تضيق الشريان الكلوي، اضطرابات الغدة الدرقية أو الكظرية، انقطاع التنفس أثناء النوم، أو بعض الأدوية. علاج السبب قد يضبط الضغط.</p></details>
+<details><summary>ضغط المعطف الأبيض</summary><p>مرتفع في العيادة وطبيعي في المنزل. يُؤكَّد بالقياس المنزلي أو جهاز 24 ساعة.</p></details>
+<details><summary>الضغط المقنّع</summary><p>طبيعي في العيادة ومرتفع في المنزل أو العمل. خطره القلبي عالٍ لأنه يمر دون ملاحظة.</p></details>
+<details><summary>ارتفاع الانقباضي المعزول</summary><p>انقباضي مرتفع مع انبساطي طبيعي أو منخفض، شائع مع تصلّب الشرايين عند كبار السن.</p></details>
+<details><summary>هبوط الضغط (وهبوط الوقوف)</summary><p>قراءات منخفضة مع دوخة عند الوقوف. أسبابه: الجفاف، بعض الأدوية، أمراض القلب أو الغدد. الخطر في السقوط والإغماء.</p></details>
+<h3>الفحوصات المهمة</h3>
+<details><summary>القياس المنزلي المعاير وجهاز 24 ساعة</summary><p>الأدق لتشخيص المعطف الأبيض والمقنّع وغياب الانخفاض الليلي للضغط.</p></details>
+<details><summary>تخطيط القلب وإيكو القلب</summary><p>يكشفان اضطراب النظم وتضخم البطين الأيسر وإجهاده.</p></details>
+<details><summary>تحاليل الدم والبول وقاع العين</summary><p>الكرياتينين وeGFR وBUN، الصوديوم والبوتاسيوم، سكر صائم وHbA1c، ملف الدهون، والغدة الدرقية والكظرية عند الحاجة. نسبة الألبومين إلى الكرياتينين في البول (UACR) للكشف المبكر عن تأثر الكلى، وفحص قاع العين لتقييم الأوعية الدقيقة.</p></details>
+<h3>الاستقرار اليومي</h3>
+<div class="card"><p>نمط DASH: خضار وفواكه وحبوب كاملة وبقوليات، وأطعمة غنية بالبوتاسيوم، مع تقليل الصوديوم (أقل من 2 غرام صوديوم ≈ 5 غرام ملح يومياً)، ونوم كافٍ، وإدارة التوتر، ووزن صحي، وحركة منتظمة.</p></div></div></section>
+
+<section data-view="sports" class="vw"><div id="sports" class="rv"><h2>🏃 الرياضة والوقاية من الأمراض المزمنة</h2><div class="grid">
+<div class="card"><h3>الوقت والمدة</h3><p>أفضل أداء غالباً من العصر إلى بداية المساء حين ترتفع حرارة الجسم وتتحسن الجاهزية القلبية. الصباح مناسب إن كان ثابتاً لك. تجنّب التمرين الشديد قبل النوم بساعتين إلى ثلاث.</p><p>حسب منظمة الصحة: 150–300 دقيقة هوائي متوسط أسبوعياً أو 75–150 شديد، وتمارين مقاومة يومين على الأقل، مع كسر الجلوس الطويل.</p></div>
+<div class="card"><h3>كيف تحميك الرياضة؟</h3><p>تحسّن وظيفة بطانة الأوعية وتوفر أكسيد النيتريك، وتقلل تصلب الشرايين، وترفع حساسية الأنسولين، وتحسّن الدهون والوزن وكفاءة القلب، وتخفف الالتهاب المزمن منخفض الدرجة. فتقل مخاطر الضغط والسكري من النوع الثاني وتصلب الشرايين.</p></div></div>
+<h3>خطة المبتدئ (4 أسابيع)</h3><div class="card"><div class="tblw"><table><tr><td>الأسبوع 1</td><td>مشي 10–15 دقيقة، 4 أيام</td></tr><tr><td>الأسبوع 2</td><td>مشي 20 دقيقة، 4–5 أيام</td></tr><tr><td>الأسبوع 3</td><td>مشي سريع 25–30 دقيقة + تمرينا مقاومة خفيفة</td></tr><tr><td>الأسبوع 4</td><td>30 دقيقة، 5 أيام + مقاومة يومين</td></tr></table></div>
+<p>سخّن 5–10 دقائق واختم بتبريد وتمطيط خفيف. تنفّس بانتظام ولا تحبس النفس عند رفع الأثقال. إن كان ضغطك مرتفعاً غير مضبوط (فوق 180/110) أو منخفضاً مع دوخة، أو كنت خاملاً طويلاً أو مريض قلب، فاستشر طبيبك قبل البدء. توقف فوراً عند ألم الصدر أو الدوار الشديد.</p></div></div></section>
+
+<section data-view="sleep" class="vw"><div id="sleep" class="rv"><h2>🌙 حاسبة النوم</h2><div class="card zone-sl"><div class="row">
+<div><label for="sm">الوضع</label><select id="sm"><option value="w">أريد الاستيقاظ الساعة…</option><option value="b">سأخلد للنوم الساعة…</option></select></div>
+<div><label for="st">الوقت</label><input type="time" id="st" value="06:30"></div>
+<div><label for="sf">دقائق للنوم</label><input type="number" id="sf" value="15" min="0" max="60"></div></div>
+<p><button class="btn" id="sgo" style="background:var(--vio)">احسب</button></p><div id="sout"></div>
+<svg viewBox="0 0 300 70" width="100%" aria-hidden="true"><path id="sarc" d="M10 60Q40 5 75 60T145 60T215 60T290 60" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="700" stroke-dashoffset="700"/></svg>
+<h3>الساعات الموصى بها</h3><select id="age" style="max-width:340px"><option value="14–17 ساعة (رضّع صغار)">0–3 أشهر</option><option value="12–15 ساعة">4–11 شهراً</option><option value="11–14 ساعة">1–2 سنة</option><option value="10–13 ساعة">3–5 سنوات</option><option value="9–12 ساعة">6–12 سنة</option><option value="8–10 ساعات">13–17 سنة</option><option value="7–9 ساعات" selected>18–64 سنة</option><option value="7–8 ساعات">65 سنة فأكثر</option></select><div id="agen" class="chip g"></div>
+<p>النافذة البيولوجية المثالية غالباً من 10 مساءً إلى 6 صباحاً: يرتفع الميلاتونين مساءً، وتنخفض حرارة الجسم ليلاً، وتغلب مراحل النوم العميق (ترميم الجسد) في النصف الأول من الليل والريم (التعافي الذهني) في النصف الثاني. التعرض لضوء الصباح يضبط الساعة الحيوية.</p></div></div></section>
+
+<section data-view="hydration" class="vw"><div id="water" class="rv"><h2>💧 حاسبة الماء</h2><div class="grid"><div class="card" style="background:var(--aqua)">
+<div class="row"><div><label for="wa">العمر</label><input id="wa" type="number" min="1" max="110" value="30"></div><div><label for="ww">الوزن (كجم)</label><input id="ww" type="number" min="8" max="250" value="70"></div></div>
+<label for="wact">النشاط</label><select id="wact"><option value="0">خفيف</option><option value="0.35" selected>متوسط</option><option value="0.7">عالٍ</option><option value="1">رياضي مكثف</option></select>
+<label for="wcl">الطقس</label><select id="wcl"><option value="0">معتدل</option><option value="0.3">دافئ</option><option value="0.6">حار/رطب</option></select>
+<p><button class="btn w" id="wgo">احسب</button></p><div id="wout"></div>
+<p class="note">للكبار: الإحساس بالعطش يضعف مع العمر، فاشرب على مواعيد. وتوزيع الماء على اليوم أفضل من شرب كمية كبيرة دفعة واحدة. لمرضى القلب والكلى: التزم بتوجيه الطبيب.</p></div>
+<div class="card" style="text-align:center"><svg viewBox="0 0 140 190" width="170" role="img" aria-label="خزان الماء"><defs><clipPath id="cp"><rect x="20" y="10" width="100" height="170" rx="22"/></clipPath></defs><rect x="20" y="10" width="100" height="170" rx="22" fill="#fff" stroke="#0284C7" stroke-width="3"/><g clip-path="url(#cp)"><rect id="wl" x="0" y="180" width="140" height="180" fill="#0284C7" opacity=".85" style="transition:y 1s ease"/></g></svg>
+<div class="num" style="font-size:1.6rem;font-weight:900" id="wcnt">0 / 8</div><div style="height:10px;background:#e2e8f0;border-radius:9px;overflow:hidden"><div id="wbar" style="height:100%;width:0;background:var(--cy);transition:.6s"></div></div>
+<p><button class="btn w" id="wplus">+ كوب 250 مل</button> <button class="btn o" id="wmin">− تراجع</button></p><p><input id="wml" type="number" min="50" max="2000" placeholder="كمية مخصصة (مل)" style="width:150px"> <button class="btn w" id="wcus">+ أضف</button></p></div></div>
+<div class="card"><h3>سجل الماء</h3><div id="wweek"></div><div class="tblw"><table><thead><tr><th>الوقت</th><th>مل</th><th>مجموع اليوم</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div><p><button class="btn w" data-ex="png:water">🖼️ صورة PNG</button> <button class="btn s" data-ex="txt:water">📄 تقرير TXT</button> <button class="btn o" data-ex="csv:water">📊 CSV</button></p></div>
+<div class="card"><h3>لماذا الماء؟</h3><p>يحافظ على حجم الدم ولزوجته فيدعم توازن الضغط، ويساعد الكلى على التخلص من الفضلات، وينظم الحرارة، ويرطب المفاصل، ويحسّن التركيز والطاقة. المصادر: الماء، والأعشاب غير المحلاة، والخيار والحمضيات والبطيخ والشوربات. عند التعرق الشديد يلزم تعويض الأملاح.</p></div></div></section>
+
+<section data-view="smart-qa" class="vw"><div id="qa" class="rv"><h2>💬 اسأل قاعدة المعرفة</h2><div class="card"><div class="row" style="grid-template-columns:1fr auto"><input id="q" placeholder="مثال: ماذا أفعل عند ارتفاع الضغط؟"><button class="btn" id="qgo">بحث</button></div><div id="qa-out" aria-live="polite"></div>
+<p class="note">الإجابات من قاعدة معرفة مدمجة بلا اتصال بالإنترنت، وهي للتثقيف فقط. شخّص وعدّل الأدوية مع طبيبك.</p></div></div></section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var VIEWS=['bp-tracker','bp-protocols','bp-types-tests','records-export','sports','sleep','hydration','smart-qa'];
+window.go=function(id){if(id==='bp')id='bp-tracker';if(id==='qa')id='smart-qa';if(VIEWS.indexOf(id)<0)id='bp-tracker';
+document.querySelectorAll('section.vw').forEach(function(v){var on=v.dataset.view===id;v.classList.toggle('active',on);if(on){v.querySelectorAll('.rv,.card,details,.hero').forEach(function(c,n){c.classList.add('rv');c.style.setProperty('--i',n);c.style.animation='none';void c.offsetWidth;c.style.animation=''})}});
+document.body.dataset.v=id;var A={'bp-tracker':['#0F766E','#FB7185','#F8FAFC'],'bp-protocols':['#0F766E','#FB7185','#F8FAFC'],sports:['#059669','#84CC16','#F0FDF4'],hydration:['#0284C7','#22D3EE','#E0F2FE'],sleep:['#312E81','#7C3AED','#0B0F19']}[id]||['#334155','#0F766E','#F1F5F9'];
+var am=$('amb');am.style.background=(document.documentElement.dataset.theme==='dark'&&id!=='sleep')?'#05080f':A[2];var o=am.children;o[0].style.background=A[0];o[1].style.background=A[1];o[2].style.background=A[0];
+var d=document.getElementById('drawer');if(d)d.querySelectorAll('a').forEach(function(a){a.classList.toggle('act',a.dataset.s===id)});
+window.scrollTo(0,0);if(window.__draw)window.__draw()};
+/* storage */
+var DB={cur:'',p:{}};
+function load(){try{var r=localStorage.getItem('hm_v1');if(r)DB=JSON.parse(r)}catch(e){}if(!DB.p)DB.p={};if(!DB.cur||!DB.p[DB.cur]){var n=Object.keys(DB.p)[0];if(!n){n='ضيف';DB.p[n]=mk()}DB.cur=n}}
+function mig(p){if(!p.r)p.r=[];if(!p.wl)p.wl={};if(!p.wi)p.wi={a:30,w:70,act:'0.35',cl:'0'};if(!p.sl)p.sl={m:'w',t:'06:30',f:15};if(!p.wlog){p.wlog=[];Object.keys(p.wl).forEach(function(k){var n=+p.wl[k],a=k.split('-');if(n>0&&a.length===3)p.wlog.push({t:new Date(+a[0],+a[1]-1,+a[2],12).getTime(),ml:Math.round(n*250)})});p.wlog.sort(function(a,b){return a.t-b.t})}}
+function mk(){return{wlog:[],r:[],wl:{},wi:{a:30,w:70,act:'0.35',cl:'0'},sl:{m:'w',t:'06:30',f:15}}}
+function save(){try{localStorage.setItem('hm_v1',JSON.stringify(DB));return true}catch(e){try{toast('تعذر الحفظ: التخزين غير متاح في هذا المتصفح')}catch(x){}return false}}
+function P(){return DB.p[DB.cur]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nf(n,d){return Number(n).toLocaleString('ar-EG',{maximumFractionDigits:d==null?0:d})}
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function renderProf(){var s=$('pfSel'),h='';Object.keys(DB.p).forEach(function(n){h+='<option'+(n===DB.cur?' selected':'')+' value="'+esc(n)+'">'+esc(n)+'</option>'});h+='<option value="__new">＋ ملف جديد…</option>';s.innerHTML=h;$('dn').textContent=DB.cur;$('av').textContent=DB.cur.charAt(0)}
+$('pfSel').onchange=function(){if(this.value==='__new'){var n=(prompt?null:null);var nm=window.__askName();if(nm){DB.p[nm]=DB.p[nm]||mk();DB.cur=nm;save()}}else{DB.cur=this.value;save()}refreshAll()};
+window.__askName=function(){var d=document.createElement('div');return window.__nm()};
+window.__nm=function(){var v=document.getElementById('nameIn');return null};
+/* inline name dialog (prompt is unavailable) */
+(function(){var box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(15,23,42,.5)';
+box.innerHTML='<div class="card" style="background:var(--bg);width:min(340px,90vw)"><h3>ملف جديد</h3><label for="nameIn">الاسم</label><input id="nameIn" maxlength="24"><p><button class="btn" id="nmOk">إنشاء</button> <button class="btn o" id="nmNo">إلغاء</button></p></div>';document.body.appendChild(box);
+function close(){box.style.display='none'}
+$('pfSel').addEventListener('change',function(){});
+window.__askName=function(){box.style.display='grid';$('nameIn').value='';$('nameIn').focus();return null};
+$('nmOk').onclick=function(){var n=$('nameIn').value.trim();if(n){DB.p[n]=DB.p[n]||mk();DB.cur=n;save();refreshAll()}close()};
+$('nmNo').onclick=function(){close();renderProf()};
+$('nameIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('nmOk').click()});
+})();
+/* classify */
+function cls(s,d){
+if(s>180||d>120)return{k:'c',l:'أزمة ارتفاع ضغط (إسعافية)',c:'#9f1239',t:'high'};
+if(s<90||d<60)return{k:'l',l:'هبوط ضغط',c:'#0284C7',t:'low'};
+if(s>=140||d>=90)return{k:'2',l:'ارتفاع مرحلة ثانية',c:'#E11D48',t:'high'};
+if(s>=130||d>=80)return{k:'1',l:'ارتفاع مرحلة أولى',c:'#D97706',t:'high'};
+if(s>=120&&d<80)return{k:'e',l:'ضغط مرتفع / حدّي (120–129 ليس طبيعياً)',c:'#CA8A04',t:'mid'};
+return{k:'n',l:'طبيعي (أقل من 120/80)',c:'#0F766E',t:'ok'}}
+var ADV={
+high:'<b>عند الارتفاع:</b> اجلس بظهر مسنود وقدمين على الأرض. تنفّس ببطء (شهيق 4 ثوانٍ وزفير 6) خمس دقائق. ارتح 15 دقيقة ثم أعد القياس. تجنب الكافيين والتدخين والملح الزائد، وتأكد من شرب الماء. <div class="warn"><b>اطلب الإسعاف فوراً</b> عند ألم الصدر، ضيق النفس، صداع شديد مفاجئ، اضطراب الرؤية، خدر أو ضعف في طرف أو الوجه، أو قراءة 180/120 فأكثر مع أي عرض.</div>',
+low:'<b>عند الهبوط:</b> اجلس أو استلقِ فوراً، وارفع ساقيك إن لزم. اشرب ماء، وغيّر وضعك ببطء. وجبة خفيفة متوازنة أو أملاح إن أوصى بها طبيبك. <div class="warn">الإغماء، الارتباك، دوخة مستمرة، أو ألم صدر: تحتاج تقييماً طبياً عاجلاً.</div>',
+mid:'<b>للمحافظة على الاستقرار:</b> نمط DASH، أطعمة غنية بالبوتاسيوم، تقليل الصوديوم، نوم منتظم، تحكم بالتوتر، وزن صحي وحركة يومية.',
+ok:'<b>ممتاز.</b> حافظ على نمط DASH، قلل الملح، نم جيداً، تحرك يومياً، وواصل القياس المنتظم.'}
+function pos(s){return Math.max(0,Math.min(1,(s-70)/(200-70)))}
+function show(s,d,c){document.getElementById('heart').style.setProperty('--bt',(c.t==='high'?.6:c.t==='low'?1.4:.9)+'s');$('needle').style.transform='rotate('+(-90+pos(s)*180)+'deg)';
+$('verdict').innerHTML='<div class="num" style="font-size:2rem;font-weight:900">'+nf(s)+'/'+nf(d)+'</div><span class="pill" style="background:'+c.c+'">'+c.l+'</span><div style="text-align:right;margin-top:8px;font-size:.93rem">'+ADV[c.t]+'</div>'}
+$('addBp').onclick=function(){var s=+$('sy').value,d=+$('di').value,p=+$('pu').value||0,m=$('bpMsg');
+if(!(s>=50&&s<=260&&d>=30&&d<=160)){m.textContent='أدخل قيماً منطقية: انقباضي 50–260 وانبساطي 30–160.';return}
+if(d>=s){m.textContent='الانبساطي يجب أن يكون أقل من الانقباضي.';return}
+P().r.push({t:Date.now(),s:s,d:d,p:p,c:$('cond').value,n:$('nt').value.slice(0,120)});save();m.textContent='تم الحفظ ✓';show(s,d,cls(s,d));$('nt').value='';renderWeek()};
+/* weekly */
+function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0}
+function week(){var c=Date.now()-7*864e5;return P().r.filter(function(r){return r.t>=c})}
+function wstatus(r){var s=avg(r.map(function(x){return x.s})),d=avg(r.map(function(x){return x.d})),why=[],st;
+var hi=r.filter(function(x){return x.s>=140||x.d>=90}).length;
+if(s<95||d<62){st={l:'يميل للهبوط / منخفض',c:'#0284C7'}}
+else if(s>=140||d>=90||hi>=Math.ceil(r.length/2)&&r.length>=3){st={l:'مرتفع يحتاج متابعة طبية',c:'#E11D48'}}
+else if(s>=130||d>=85){st={l:'انتبه / مرتفع حدياً',c:'#D97706'}}
+else if(s<=118&&d<=78&&r.length>=3){st={l:'مستقر ومثالي',c:'#059669'}}
+else st={l:'طبيعي مستقر',c:'#0F766E'};
+why.push('متوسط الأسبوع '+nf(s)+'/'+nf(d));
+var am=r.filter(function(x){return x.c==='صباح'}),pm=r.filter(function(x){return x.c==='مساء'});
+if(am.length&&pm.length){var a=avg(am.map(function(x){return x.s})),b=avg(pm.map(function(x){return x.s}));if(Math.abs(a-b)>=8)why.push(a>b?'قراءات الصباح أعلى من المساء بنحو '+nf(a-b)+' ملم، وقد يعني ارتفاعاً صباحياً يستحق نقاشه مع الطبيب':'قراءات المساء أعلى من الصباح بنحو '+nf(b-a)+' ملم')}
+var tn=r.filter(function(x){return x.c==='توتر'});if(tn.length)why.push('عدد '+nf(tn.length)+' قراءة سُجلت تحت التوتر وقد ترفع المتوسط');
+var pu=r.filter(function(x){return x.p}).map(function(x){return x.p}),pa=avg(pu);
+if(pu.length){why.push(pa>100?'النبض مرتفع نسبياً':pa<50?'النبض منخفض نسبياً':'النبض ضمن المعتاد')}
+var sd=Math.sqrt(avg(r.map(function(x){return Math.pow(x.s-s,2)})));why.push(sd<7?'القراءات متسقة':'تذبذب القراءات واضح (انحراف '+nf(sd)+')');
+if(r.length<3)why.push('عدد القراءات قليل، سجّل قراءتين يومياً لأسبوع لتقييم أدق');
+return{st:st,s:s,d:d,pa:pa,why:why,min:Math.min.apply(null,r.map(function(x){return x.s})),max:Math.max.apply(null,r.map(function(x){return x.s}))}}
+function fd(t){var d=new Date(t);return d.toLocaleDateString('ar-EG')+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}
+function renderWeek(){var r=week(),w=$('wk');
+if(!r.length){w.innerHTML='<p class="note">لا قراءات في آخر 7 أيام. سجّل أول قراءة.</p>'}
+else{var x=wstatus(r);w.innerHTML='<span class="pill" style="background:'+x.st.c+';font-size:1.1rem">'+x.st.l+'</span><div class="stats"><div><b>'+nf(x.s)+'</b>انقباضي</div><div><b>'+nf(x.d)+'</b>انبساطي</div><div><b>'+nf(x.pa)+'</b>نبض</div><div><b>'+nf(x.min)+'–'+nf(x.max)+'</b>المدى</div><div><b>'+nf(r.length)+'</b>قراءة</div></div><ul>'+x.why.map(function(y){return'<li>'+y+'</li>'}).join('')+'</ul>'}
+var f=$('bpf').value,now=Date.now(),all=[];P().r.forEach(function(x,i){all.push({x:x,i:i})});all.reverse();
+all=all.filter(function(o){var c=cls(o.x.s,o.x.d);return f==='all'||(f==='week'&&o.x.t>=now-7*864e5)||(f==='high'&&c.t==='high')||(f==='low'&&c.t==='low')||(f==='ok'&&(c.t==='ok'||c.t==='mid'))}).slice(0,60);
+$('tb').innerHTML=all.map(function(o){var x=o.x,c=cls(x.s,x.d);return'<tr><td>'+fd(x.t)+'</td><td class="num">'+nf(x.s)+'</td><td class="num">'+nf(x.d)+'</td><td class="num">'+(x.p?nf(x.p):'—')+'</td><td>'+esc(x.c)+(x.n?' · '+esc(x.n):'')+'</td><td><span class="pill" style="background:'+c.c+';font-size:.8rem">'+c.l+'</span></td><td><button class="del" data-i="'+o.i+'" aria-label="حذف القراءة">✕</button></td></tr>'}).join('')||'<tr><td colspan="7" class="note">لا بيانات.</td></tr>';
+chart($('wc'),r,false)}
+function chart(cv,r,light){var g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
+var ink=light?'#0f172a':(getComputedStyle(document.body).color);g.font='14px Cairo,sans-serif';
+if(!r.length){g.fillStyle=ink;g.textAlign='center';g.fillText('لا قراءات',W/2,H/2);return}
+var lo=40,hi=200,x0=40,x1=W-14,y0=H-22,y1=12;function Y(v){return y0-(v-lo)/(hi-lo)*(y0-y1)}
+g.strokeStyle='rgba(100,116,139,.35)';g.fillStyle=ink;g.textAlign='right';g.lineWidth=1;[60,90,120,140,180].forEach(function(v){g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();g.fillText(v,x0-4,Y(v)+4)});
+var n=r.length;function X(i){return n===1?(x0+x1)/2:x0+8+i*(x1-x0-16)/(n-1)}
+[['s','#E11D48'],['d','#0284C7']].forEach(function(k){g.strokeStyle=k[1];g.fillStyle=k[1];g.lineWidth=2.5;g.beginPath();r.forEach(function(q,i){i?g.lineTo(X(i),Y(q[k[0]])):g.moveTo(X(i),Y(q[k[0]]))});g.stroke();r.forEach(function(q,i){g.beginPath();g.arc(X(i),Y(q[k[0]]),3.5,0,7);g.fill()})})}
+function download(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2800)}
+function dk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function p2(n){return(n<10?'0':'')+n}
+function iso(t){var d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function wsum(k){return(P().wlog||[]).reduce(function(a,e){return dk(e.t)===k?a+e.ml:a},0)}
+function wdays(n){var o=[];for(var i=n-1;i>=0;i--){var t=Date.now()-i*864e5;o.push({k:dk(t),t:t,ml:wsum(dk(t))})}return o}
+function goalMl(){return(P().goal||8)*250}
+function wrows(){var tot={};return(P().wlog||[]).slice().sort(function(a,b){return a.t-b.t}).map(function(e){var k=dk(e.t);tot[k]=(tot[k]||0)+e.ml;return{t:e.t,ml:e.ml,tot:tot[k]}})}
+function fname(ext,kind){return 'etqan-'+kind+'-'+DB.cur.replace(/[\\\/:*?"<>|\s]+/g,'_')+'-'+iso(Date.now()).slice(0,10)+'.'+ext}
+function reportTxt(kind){var L=['تقرير الصحة — '+DB.cur,'تاريخ التقرير: '+new Date().toLocaleString('ar-EG'),''];
+if(kind!=='water'){var r=P().r.slice().sort(function(a,b){return a.t-b.t}),w=week();L.push('== ضغط الدم ==');
+if(w.length){var x=wstatus(w);L.push('التقييم الأسبوعي: '+x.st.l);x.why.forEach(function(y){L.push('- '+y)})}else L.push('لا قراءات خلال آخر 7 أيام.');
+L.push('','كل القراءات ('+r.length+'):');r.forEach(function(q){L.push(iso(q.t)+' | '+q.s+'/'+q.d+' | نبض '+(q.p||'—')+' | '+q.c+' | '+cls(q.s,q.d).l+(q.n?' | '+q.n:''))});
+L.push('','ملاحظة: الطبيعي أقل من 120/80 حصراً، و120–129 ليس طبيعياً.','')}
+if(kind!=='bp'){L.push('== الماء ==');L.push('الهدف اليومي: '+(goalMl()/1000).toFixed(2)+' لتر ('+(P().goal||8)+' كوب 250 مل)');var wi=P().wi||{};L.push('المعطيات: عمر '+wi.a+' | وزن '+wi.w+' كجم');
+L.push('','آخر 7 أيام:');wdays(7).forEach(function(d){L.push(dk(d.t)+' : '+d.ml+' مل ('+(d.ml/250).toFixed(1)+' كوب)')});
+L.push('','سجل الشرب:');wrows().forEach(function(e){L.push(iso(e.t)+' | '+e.ml+' مل | مجموع اليوم '+e.tot+' مل')});L.push('')}
+L.push('للتثقيف والمتابعة فقط ولا يغني عن استشارة الطبيب.');return L.join('\r\n')}
+function qc(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'}
+function reportCsv(kind){var s='\ufeff',R='\r\n',r=P().r.slice().sort(function(a,b){return a.t-b.t}),w=wrows();
+if(kind==='bp'){s+='التاريخ,انقباضي,انبساطي,نبض,الحالة,التصنيف,ملاحظات'+R;r.forEach(function(x){s+=[iso(x.t),x.s,x.d,x.p||'',qc(x.c),qc(cls(x.s,x.d).l),qc(x.n)].join(',')+R})}
+else if(kind==='water'){s+='التاريخ,الوقت,الكمية (مل),مجموع اليوم (مل)'+R;w.forEach(function(e){var i=iso(e.t);s+=[i.slice(0,10),i.slice(11),e.ml,e.tot].join(',')+R})}
+else{s+='النوع,التاريخ والوقت,القيمة,التصنيف / الوحدة,تفاصيل'+R;r.forEach(function(x){s+=['ضغط',iso(x.t),x.s+'/'+x.d,qc(cls(x.s,x.d).l),qc('نبض '+(x.p||'—')+' | '+x.c+(x.n?' | '+x.n:''))].join(',')+R});w.forEach(function(e){s+=['ماء',iso(e.t),e.ml,'مل',qc('مجموع اليوم '+e.tot)].join(',')+R})}
+return s}
+function rr(g,x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()}
+function fontsReady(cb){try{if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 20px Cairo'),document.fonts.load('600 20px Cairo')]).then(function(){cb()},function(){cb()});return}}catch(e){}cb()}
+function png(kind){fontsReady(function(){
+var doBp=kind!=='water',doW=kind!=='bp',w=week(),bpAll=P().r.slice().sort(function(a,b){return a.t-b.t}),rowsBp=bpAll.slice(-8).reverse(),days=wdays(7),wr=wrows().slice(-6).reverse();
+var W=1200,H=190+90;if(doBp)H+=170+300+(rowsBp.length?rowsBp.length*36+60:70);if(doW)H+=150+300+(wr.length?wr.length*36+60:70);
+var c=document.createElement('canvas');c.width=W*2;c.height=H*2;var g=c.getContext('2d');g.scale(2,2);g.direction='rtl';g.textAlign='right';
+var main=kind==='water'?'#0284C7':'#0F766E';g.fillStyle='#F6F9FC';g.fillRect(0,0,W,H);g.fillStyle=main;g.fillRect(0,0,W,18);
+g.fillStyle='#0f172a';g.font='900 54px Cairo,sans-serif';g.fillText(kind==='all'?'ملخص الصحة الأسبوعي':kind==='bp'?'سجل ضغط الدم':'سجل الماء',1140,100);
+g.font='600 28px Cairo,sans-serif';g.fillStyle='#475569';g.fillText(DB.cur+' — '+new Date().toLocaleDateString('ar-EG')+' '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),1140,150);
+var y=200;
+if(doBp){g.font='800 34px Cairo,sans-serif';g.fillStyle='#0F766E';g.fillText('ضغط الدم',1140,y+30);y+=50;
+if(w.length){var x=wstatus(w);g.font='800 32px Cairo,sans-serif';var tw=g.measureText(x.st.l).width+60;g.fillStyle=x.st.c;rr(g,1140-tw,y,tw,58,29);g.fillStyle='#fff';g.fillText(x.st.l,1110,y+41);y+=80;
+[['انقباضي',nf(x.s)],['انبساطي',nf(x.d)],['نبض',nf(x.pa)],['قراءات',nf(w.length)]].forEach(function(t,i){var X=1140-(i+1)*285+25;g.fillStyle='#CCFBF1';rr(g,X,y,260,100,18);g.fillStyle='#0F766E';g.textAlign='center';g.font='900 46px Cairo,sans-serif';g.fillText(t[1],X+130,y+55);g.font='600 22px Cairo,sans-serif';g.fillStyle='#334155';g.fillText(t[0],X+130,y+88)});g.textAlign='right';y+=130}
+else{g.font='600 26px Cairo,sans-serif';g.fillStyle='#64748b';g.fillText('لا قراءات خلال آخر 7 أيام.',1140,y+20);y+=60}
+var cc=document.createElement('canvas');cc.width=1100;cc.height=260;var cg=cc.getContext('2d');cg.fillStyle='#FFFFFF';cg.fillRect(0,0,1100,260);chart(cc,w.length?w:bpAll.slice(-14),true);g.drawImage(cc,50,y);y+=290;
+g.font='700 26px Cairo,sans-serif';g.fillStyle='#0f172a';g.fillText('آخر القراءات',1140,y+10);y+=34;g.font='600 23px Cairo,sans-serif';
+if(!rowsBp.length){g.fillStyle='#64748b';g.fillText('لا بيانات.',1140,y+20);y+=40}
+rowsBp.forEach(function(r){var k=cls(r.s,r.d);g.fillStyle='#0f172a';g.fillText(fd(r.t)+'    '+nf(r.s)+'/'+nf(r.d)+'    نبض '+(r.p?nf(r.p):'—'),1140,y+20);g.fillStyle=k.c;g.textAlign='left';g.fillText(k.l,60,y+20);g.textAlign='right';y+=36});y+=30}
+if(doW){var goal=goalMl(),today1=wsum(today());g.font='800 34px Cairo,sans-serif';g.fillStyle='#0284C7';g.fillText('الماء',1140,y+30);y+=56;
+g.font='600 28px Cairo,sans-serif';g.fillStyle='#0f172a';g.fillText('الهدف: '+nf(goal/1000,2)+' لتر ('+nf(P().goal||8)+' كوب) — اليوم: '+nf(today1/1000,2)+' لتر ('+nf(Math.min(100,Math.round(today1/goal*100)))+'%)',1140,y+20);y+=40;
+g.fillStyle='#e2e8f0';rr(g,60,y,1080,22,11);g.fillStyle='#0284C7';rr(g,60+1080*(1-Math.min(1,today1/goal)),y,1080*Math.min(1,today1/goal)||1,22,11);y+=50;
+var bx=1140,bh=170,base=y+bh;days.forEach(function(d,i){var bwd=110,X=1140-i*150-bwd-30,h=Math.min(1,d.ml/goal)*bh;g.fillStyle='#E0F2FE';rr(g,X,y,bwd,bh,10);if(h>0){g.fillStyle=d.ml>=goal?'#059669':'#0284C7';rr(g,X,base-h,bwd,h,10)}g.textAlign='center';g.fillStyle='#0f172a';g.font='700 22px Cairo,sans-serif';g.fillText(nf(d.ml/1000,1),X+bwd/2,base+28);g.font='500 20px Cairo,sans-serif';g.fillStyle='#475569';g.fillText(new Date(d.t).toLocaleDateString('ar-EG',{weekday:'short'}),X+bwd/2,base+54)});g.textAlign='right';y=base+90;
+g.font='700 26px Cairo,sans-serif';g.fillStyle='#0f172a';g.fillText('آخر مرات الشرب',1140,y);y+=24;g.font='600 23px Cairo,sans-serif';
+if(!wr.length){g.fillStyle='#64748b';g.fillText('لا سجل ماء بعد.',1140,y+20);y+=40}
+wr.forEach(function(e){g.fillStyle='#0f172a';g.fillText(fd(e.t)+'    '+nf(e.ml)+' مل',1140,y+20);g.fillStyle='#0284C7';g.textAlign='left';g.fillText('مجموع اليوم '+nf(e.tot)+' مل',60,y+20);g.textAlign='right';y+=36})}
+g.font='20px Cairo,sans-serif';g.fillStyle='#64748b';g.fillText('للتثقيف والمتابعة فقط ولا يغني عن استشارة الطبيب.',1140,H-30);
+var nm=fname('png',kind);
+if(c.toBlob)c.toBlob(function(b){if(!b){toast('تعذر إنشاء الصورة');return}download(nm,b);toast('تم تنزيل الصورة ✓')},'image/png');
+else{var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=nm;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل الصورة ✓')}})}
+function doExport(type,kind){try{
+if(type==='png')png(kind);
+else if(type==='txt'){download(fname('txt',kind),new Blob(['\ufeff'+reportTxt(kind)],{type:'text/plain;charset=utf-8'}));toast('تم تنزيل التقرير النصي ✓')}
+else if(type==='csv'){download(fname('csv',kind),new Blob([reportCsv(kind)],{type:'text/csv;charset=utf-8'}));toast('تم تنزيل ملف CSV ✓')}
+}catch(e){toast('تعذر التصدير: '+e.message)}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ex]');if(!b)return;var p=b.dataset.ex.split(':');doExport(p[0],p[1]);if(b.closest('#drawer'))tog(false)});
+$('clr').onclick=function(){if($('clr').dataset.a==='1'){P().r=[];save();renderWeek();$('clr').textContent='مسح قراءات هذا الملف';$('clr').dataset.a=''}else{$('clr').dataset.a='1';$('clr').textContent='اضغط مرة أخرى للتأكيد';setTimeout(function(){$('clr').dataset.a='';$('clr').textContent='مسح قراءات هذا الملف'},4000)}};
+$('bpf').onchange=renderWeek;
+$('tb').addEventListener('click',function(e){var b=e.target.closest('.del');if(!b)return;var i=+b.dataset.i;if(P().r[i]){P().r.splice(i,1);save();renderWeek();toast('حُذفت القراءة')}});
+/* sleep */
+function hm(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60,ap=h>=12?'م':'ص';h=h%12||12;return nf(h)+':'+(mi<10?'٠':'')+nf(mi)+' '+ap}
+function sleepCalc(){var t=$('st').value.split(':'),m=+t[0]*60+(+t[1]||0),f=+$('sf').value||0,mode=$('sm').value,h='',o=[6,5,4,3];
+P().sl={m:mode,t:$('st').value,f:f};save();
+h+='<p>'+(mode==='w'?'للاستيقاظ في '+hm(m)+' نم في أحد هذه الأوقات:':'إن نمت في '+hm(m)+' فأفضل أوقات الاستيقاظ:')+'</p>';
+o.forEach(function(c){var tm=mode==='w'?m-c*90-f:m+f+c*90;h+='<span class="chip'+(c>=5?' g':'')+'">'+hm(tm)+'</span> <span class="note">'+nf(c)+' دورات · '+nf(c*1.5,1)+' ساعة'+(c>=5?' · استيقاظ منتعش':c===4?' · مقبول':' · نوم قصير')+'</span><br>'});
+$('sout').innerHTML=h;var a=$('sarc');a.style.transition='none';a.style.strokeDashoffset=700;void a.getBoundingClientRect();a.style.transition='stroke-dashoffset 1.6s ease';a.style.strokeDashoffset=0}
+$('sgo').onclick=sleepCalc;$('age').onchange=function(){$('agen').textContent='الموصى به: '+this.value};
+/* water */
+function wcalc(){var a=+$('wa').value,w=+$('ww').value,act=+$('wact').value,cl=+$('wcl').value;if(!(a>0&&w>0))return 0;
+var f=a<14?40:a<31?35:a<65?33:30,L=w*f/1000;if(a>=65)L=Math.max(L,1.7);if(a<=8)L=Math.max(L,1.2);L+=act+cl;L=Math.round(L*10)/10;
+P().wi={a:a,w:w,act:$('wact').value,cl:$('wcl').value};save();return L}
+function wsync(){var k=today();P().wl[k]=Math.round(wsum(k)/250*10)/10}
+function wrender(){var L=wcalc();if(!L){$('wout').innerHTML='<p class="note">أدخل عمراً ووزناً صحيحين.</p>';L=P().goalL||2}else{
+$('wout').innerHTML='<div class="num" style="font-size:2rem;font-weight:900;color:var(--cy)">'+nf(L,1)+' لتر</div><div>≈ '+nf(Math.ceil(L*4))+' كوب (250 مل)</div>'}
+var cups=Math.ceil(L*4);P().goal=cups;P().goalL=L;wsync();save();var done=wsum(today())/250,pct=Math.min(1,done/cups);
+$('wcnt').textContent=nf(done,1)+' / '+nf(cups);$('wbar').style.width=pct*100+'%';$('wl').setAttribute('y',180-pct*170);renderWlog()}
+function wadd(ml){if(!(ml>=50&&ml<=2000)){toast('أدخل كمية بين 50 و2000 مل');return}
+var g0=goalMl(),b=wsum(today());P().wlog.push({t:Date.now(),ml:ml});wrender();toast(b<g0&&wsum(today())>=g0?'🎉 أحسنت! وصلت هدفك اليومي':'تم تسجيل '+nf(ml)+' مل ✓')}
+function renderWlog(){var g=goalMl(),d=wdays(7);
+$('wweek').innerHTML='<div class="stats">'+d.map(function(x){return'<div'+(x.ml>=g?' style="background:#bbf7d0;color:#064e3b"':'')+'><b class="num">'+nf(x.ml/1000,1)+'</b>'+new Date(x.t).toLocaleDateString('ar-EG',{weekday:'short'})+'</div>'}).join('')+'</div><p class="note">لترات في كل يوم من آخر 7 أيام (الأخضر = بلغت الهدف).</p>';
+var rows=P().wlog.map(function(e,i){return{e:e,i:i}}).sort(function(a,b){return a.e.t-b.e.t}),tot={};
+rows.forEach(function(o){var k=dk(o.e.t);tot[k]=(tot[k]||0)+o.e.ml;o.tot=tot[k]});rows.reverse();
+$('wtb').innerHTML=rows.slice(0,40).map(function(o){return'<tr><td>'+fd(o.e.t)+'</td><td class="num">'+nf(o.e.ml)+'</td><td class="num">'+nf(o.tot)+'</td><td><button class="del" data-wi="'+o.i+'" aria-label="حذف">✕</button></td></tr>'}).join('')||'<tr><td colspan="4" class="note">لا سجل ماء بعد.</td></tr>'}
+$('wgo').onclick=wrender;$('wplus').onclick=function(){wadd(250)};$('wcus').onclick=function(){wadd(+$('wml').value);$('wml').value=''};
+$('wmin').onclick=function(){var l=P().wlog,k=today();for(var i=l.length-1;i>=0;i--){if(dk(l[i].t)===k){l.splice(i,1);wrender();toast('تم التراجع');return}}toast('لا شيء للتراجع عنه اليوم')};
+$('wtb').addEventListener('click',function(e){var b=e.target.closest('.del');if(!b)return;var i=+b.dataset.wi;if(P().wlog[i]){P().wlog.splice(i,1);wrender();toast('حُذف السجل')}});
+/* Q&A */
+var KB=[
+['ماذا أفعل عند ارتفاع الضغط؟ ارتفاع عالي مرتفع طوارئ','اجلس مسنود الظهر، تنفّس ببطء، ارتح 15 دقيقة وأعد القياس، واشرب ماء وتجنب الكافيين والملح. اطلب الإسعاف عند ألم الصدر أو ضيق النفس أو صداع شديد أو تغير الرؤية أو خدر/ضعف، أو قراءة 180/120 فأكثر مع أعراض.'],
+['ماذا أفعل عند هبوط الضغط؟ منخفض دوخة إغماء','اجلس أو استلقِ فوراً، ارفع ساقيك، اشرب ماء، وانهض ببطء. الإغماء أو الارتباك أو الدوخة المستمرة تستدعي تقييماً طبياً.'],
+['ما القراءة الطبيعية؟ تصنيف الضغط مراحل','طبيعي: أقل من 120/80. مرتفع قليلاً: 120–129 مع انبساطي أقل من 80. مرحلة أولى: 130–139 أو 80–89. مرحلة ثانية: 140/90 فأكثر. أزمة: 180/120 فأكثر. الهبوط: أقل من 90/60 مع أعراض عادة.'],
+['ما الضغط الأولي والأساسي؟','يتطور تدريجياً عبر سنوات من الوراثة وتصلّب الأوعية وحساسية الملح ونمط الحياة، ويرهق القلب والكلى والدماغ.'],
+['ما الضغط الثانوي؟','ارتفاع ناتج عن سبب كامن مثل أمراض الكلى أو الغدد أو انقطاع التنفس أثناء النوم أو بعض الأدوية.'],
+['ما ضغط المعطف الأبيض؟','ارتفاع في العيادة فقط مع قياس منزلي طبيعي. يُؤكد بالقياس المنزلي أو جهاز 24 ساعة.'],
+['ما الضغط المقنّع؟','طبيعي في العيادة ومرتفع خارجها، وخطره القلبي عالٍ لأنه غير ملحوظ. يكشفه القياس المنزلي أو المتنقل.'],
+['ما الانقباضي المعزول؟','انقباضي مرتفع مع انبساطي طبيعي أو منخفض، شائع عند كبار السن بسبب تصلّب الشرايين.'],
+['ما فحوصات الضغط والقلب؟ تحاليل تخطيط إيكو','القياس المنزلي وABPM، تخطيط وإيكو القلب، تحاليل الكلى (كرياتينين وeGFR)، الشوارد، السكر وHbA1c، الدهون، الغدة الدرقية والكظرية عند الحاجة، UACR في البول، وفحص قاع العين.'],
+['كيف أحافظ على ضغط مستقر؟ غذاء DASH ملح بوتاسيوم','اتبع نمط DASH: خضار وفواكه وحبوب كاملة وبقوليات، قلل الصوديوم، وزد الأطعمة الغنية بالبوتاسيوم، وانم جيداً، وتحكم بالتوتر، وحافظ على وزن صحي وحركة.'],
+['متى أفضل وقت للرياضة؟ مدة تمرين','غالباً العصر وبداية المساء، ويناسب الصباح إن كان ثابتاً. 150–300 دقيقة متوسطة أسبوعياً وتمارين مقاومة يومين على الأقل. تجنب الشديد قبل النوم بساعتين.'],
+['كيف تحمي الرياضة من الأمراض؟ سكر قلب','تحسّن وظيفة بطانة الأوعية وأكسيد النيتريك، وتقلل تصلب الشرايين والالتهاب، وترفع حساسية الأنسولين وتحسّن الدهون والوزن.'],
+['كم ساعة أحتاج من النوم؟ نوم دورات','البالغون 7–9 ساعات، وكبار السن 7–8. دورة النوم نحو 90 دقيقة، والأفضل 5 أو 6 دورات. استخدم حاسبة النوم أعلاه.'],
+['كم لتر ماء أشرب؟ ماء ترطيب','نحو 30–35 مل لكل كجم يومياً، ويزيد مع النشاط والحر. استخدم حاسبة الماء. مرضى القلب والكلى يتبعون توجيه الطبيب.']];
+function nz(s){return s.replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[؟?،,.!]/g,' ').split(/\s+/).filter(function(w){return w.length>1}).map(function(w){return w.replace(/^(ال|وال|بال|لل)/,'')})}
+function ask(){var q=$('q').value.trim(),o=$('qa-out');if(!q){o.innerHTML='';return}
+var qt=nz(q),sc=KB.map(function(e){var t=nz(e[0]),s=0;qt.forEach(function(w){t.forEach(function(x){if(x===w)s+=2;else if(w.length>3&&(x.indexOf(w)===0||w.indexOf(x)===0&&x.length>3))s+=1})});return[s,e]}).sort(function(a,b){return b[0]-a[0]});
+var best=sc.filter(function(x){return x[0]>=2}).slice(0,2);
+o.innerHTML=best.length?best.map(function(x){return'<div class="ans"><b>'+esc(x[1][0].split(/[؟?]/)[0])+'؟</b><br>'+esc(x[1][1])+'</div>'}).join(''):'<div class="ans">لم أجد إجابة مطابقة. جرّب كلمات مثل: ارتفاع الضغط، هبوط، فحوصات، رياضة، نوم، ماء.</div>'}
+$('qgo').onclick=ask;$('q').addEventListener('keydown',function(e){if(e.key==='Enter')ask()});
+/* drawer */
+var dr=$('drawer'),sc=$('scrim'),bg=$('bg');
+function tog(on){dr.classList.toggle('on',on);sc.classList.toggle('on',on);bg.setAttribute('aria-expanded',on);dr.setAttribute('aria-hidden',!on);if(on)dr.querySelector('a').focus()}
+bg.onclick=function(){tog(!dr.classList.contains('on'))};sc.onclick=function(){tog(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){tog(false);bg.focus()}});
+dr.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();tog(false);go(a.dataset.s==='top'?'top':a.dataset.s)}});
+document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('click',function(e){var r=b.getBoundingClientRect(),k=document.createElement('span');k.className='rip';var z=Math.max(r.width,r.height);k.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(e.clientX-r.left-z/2)+'px;top:'+(e.clientY-r.top-z/2)+'px';b.appendChild(k);setTimeout(function(){k.remove()},650)})});
+var st=$('stars'),sh='';for(var q=0;q<64;q++)sh+='<b style="top:'+(Math.random()*100)+'%;right:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*3)+'s"></b>';st.innerHTML=sh;
+/* hero canvas */
+var hc=$('hc'),hg=hc.getContext('2d'),spd=1,ph=0,rings=[],last=0;
+hc.addEventListener('click',function(e){spd=spd>1.8?1:spd+.6;var r=hc.getBoundingClientRect();rings.push({x:(e.clientX-r.left)/r.width*640,y:(e.clientY-r.top)/r.height*240,r:0})});
+function ecg(x){var u=((x%160)+160)%160;if(u<20)return Math.sin(u/20*Math.PI)*8;if(u>=36&&u<40)return-(u-36)*3;if(u>=40&&u<46)return-12+(u-40)*-14;if(u>=46&&u<52)return-96+(u-46)*20;if(u>=52&&u<56)return 24-(u-52)*6;if(u>=80&&u<110)return Math.sin((u-80)/30*Math.PI)*16;return 0}
+function frame(t){var dt=(t-last)/16;last=t;ph+=dt*2*spd;hg.fillStyle='#1E1B4B';hg.fillRect(0,0,640,240);
+var pulse=(Math.sin(ph/25)+1)/2;hg.fillStyle='rgba(15,118,110,'+(.15+.15*pulse)+')';hg.beginPath();hg.arc(560,60,30+pulse*14,0,7);hg.fill();
+rings=rings.filter(function(r){r.r+=2*dt;hg.strokeStyle='rgba(204,251,241,'+Math.max(0,1-r.r/120)+')';hg.lineWidth=2;hg.beginPath();hg.arc(r.x,r.y,r.r,0,7);hg.stroke();return r.r<120});
+hg.strokeStyle='#5eead4';hg.lineWidth=3;hg.lineJoin='round';hg.shadowColor='#2dd4bf';hg.shadowBlur=10;hg.beginPath();for(var x=0;x<=640;x+=3){var y=140+ecg(x+ph);x?hg.lineTo(x,y):hg.moveTo(x,y)}hg.stroke();hg.shadowBlur=0;
+hg.fillStyle='#CCFBF1';hg.font='800 20px Cairo,sans-serif';hg.textAlign='right';hg.fillText(nf(Math.round(60*spd+12))+' نبضة/د',620,215);
+requestAnimationFrame(frame)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){ph=0;frame(0);ph=0}else requestAnimationFrame(frame);
+/* init */
+function refreshAll(){renderProf();var p=P();$('st').value=p.sl.t;$('sm').value=p.sl.m;$('sf').value=p.sl.f;$('wa').value=p.wi.a;$('ww').value=p.wi.w;$('wact').value=p.wi.act;$('wcl').value=p.wi.cl;renderWeek();sleepCalc();$('agen').textContent='الموصى به: '+$('age').value;wrender();$('verdict').innerHTML='<p class="note">أدخل قراءة لترى التصنيف والتوجيه.</p>';$('needle').style.transform='rotate(-90deg)'}
+load();Object.keys(DB.p).forEach(function(n){mig(DB.p[n])});refreshAll();go('bp-tracker');
+window.addEventListener('pagehide',save);
+var RT=document.documentElement,TL={sports:'#F0FDF4',hydration:'#E0F2FE',sleep:'#0B0F19','bp-tracker':'#F8FAFC','bp-protocols':'#F8FAFC'};
+function setTheme(t,sv){RT.dataset.theme=t;if(sv){try{localStorage.setItem('hm_theme',t)}catch(e){}}var v=document.body.dataset.v;$('amb').style.background=(t==='dark'&&v!=='sleep')?'#05080f':(TL[v]||'#F1F5F9')}
+var t0=null;try{t0=localStorage.getItem('hm_theme')}catch(e){}
+if(!t0)t0=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+setTheme(t0,false);
+$('thm').onclick=function(){setTheme(RT.dataset.theme==='dark'?'light':'dark',true)};
+})();
+</script>
+</body>
+</html>
